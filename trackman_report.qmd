@@ -1,0 +1,59 @@
+---
+title: "Launch Monitor Data"
+format: html
+server: shiny
+---
+
+```{r}
+#| context: setup
+#| include: false
+# "context: setup" runs this chunk at render time AND when the Shiny
+# server starts, so `shots`, `most_recent` and the theme functions are
+# visible inside the server chunk below.
+library(bslib)
+library(ggplot2)
+source("global.R")
+source("theme_trackman.R")
+
+# only numeric shot metrics are sensible choices for the y axis
+metric_choices <- shots |>
+  select(where(is.numeric), -shot) |>
+  names()
+```
+
+```{r}
+#| column: page
+layout_sidebar(
+  height = 600,
+  sidebar = sidebar(
+    shiny::selectizeInput(
+      'select_metric',
+      'Select Metric',
+      choices = metric_choices,
+      selected = 'ball_speed'
+    )
+  ),
+  shiny::plotOutput('output_plot')
+)
+```
+
+```{r}
+#| context: server
+output$output_plot <- shiny::renderPlot({
+  metric_label <- stringr::str_to_title(gsub("_", " ", input$select_metric))
+
+  shots |>
+    #filter(date == most_recent) |>
+    ggplot(aes(x = club, y = .data[[input$select_metric]], fill = club)) +
+    geom_boxplot(alpha = 0.7) +
+    scale_fill_trackman() +
+    labs(
+      title = metric_label,
+      subtitle = most_recent,
+      x = NULL,
+      y = metric_label
+    ) +
+    theme_trackman() +
+    theme(legend.position = "none")
+})
+```
