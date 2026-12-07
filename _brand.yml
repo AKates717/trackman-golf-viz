@@ -1,0 +1,33 @@
+meta:
+  name: TrackMan Golf Viz
+
+color:
+  palette:
+    white: "#FFFFFF"
+    light-grey: "#EFEFF4"
+    charcoal: "#414141"
+    black: "#111111"
+    orange: "#F26B21"
+    light-orange: "#FF9F68"
+    grey: "#9AA3B5"
+  background: light-grey
+  foreground: black
+  primary: orange
+  secondary: charcoal
+  light: light-grey
+  dark: charcoal
+
+typography:
+  fonts:
+    - family: Inter
+      source: google
+      weight: [400, 600, 700]
+  base:
+    family: Inter
+    weight: 400
+  headings:
+    family: Inter
+    weight: 700
+    color: charcoal
+  link:
+    color: orange
