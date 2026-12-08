@@ -1,5 +1,6 @@
 ---
 title: "Launch Monitor Data"
+subtitle: "Winter 2026"
 format: html
 server: shiny
 ---
@@ -10,16 +11,42 @@ server: shiny
 # "context: setup" runs this chunk at render time AND when the Shiny
 # server starts, so `shots`, `most_recent` and the theme functions are
 # visible inside the server chunk below.
-library(bslib)
-library(ggplot2)
+
 source("global.R")
 source("theme_trackman.R")
+```
+
+```{r}
+#| context: data
+#| include: false
+#| cache: true
+
+shots <- read_csv("shots.csv") |>
+  mutate(club = factor(club, levels = club_order))
 
 # only numeric shot metrics are sensible choices for the y axis
 metric_choices <- shots |>
   select(where(is.numeric), -shot) |>
   names()
+
+#all dates
+practice_dates <- shots |>
+  distinct(date)
+
+#get most recent date
+most_recent <- max(shots$date)
+
+#metrics
+trackman_metrics <- shots |>
+  colnames()
+
 ```
+
+The purpose of this project is to take the launch monitor data from my practice session and make it more actionable.
+
+## Exploring the Data
+
+To start, I just want to get an idea of the distribution of the individual metrics relative to each club in my bag.
 
 ```{r}
 #| column: page
